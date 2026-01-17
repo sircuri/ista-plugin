@@ -1,13 +1,16 @@
 {
   "domain": "ista",
   "name": "Ista Energy Monitor",
-  "documentation": "https://github.com/yourusername/ista-plugin",
+  "documentation": "https://github.com/sircuri/ista-plugin",
+  "issue_tracker": "https://github.com/sircuri/ista-plugin/issues",
   "requirements": [
     "aiohttp>=3.8.0",
     "beautifulsoup4>=4.12.0"
   ],
-  "codeowners": [],
+  "codeowners": ["@sircuri"],
   "config_flow": true,
   "iot_class": "cloud_polling",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "after_dependencies": [],
+  "dependencies": []
 }

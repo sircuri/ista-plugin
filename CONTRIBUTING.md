@@ -8,7 +8,7 @@ Thank you for considering contributing to the Ista Energy Monitor integration fo
 
 If you encounter a problem with the integration:
 
-1. Check if the issue already exists in the [Issues](https://github.com/yourusername/ista-plugin/issues) section
+1. Check if the issue already exists in the [Issues](https://github.com/sircuri/ista-plugin/issues) section
 2. If not, create a new issue with:
    - A clear, descriptive title
    - Steps to reproduce the problem
