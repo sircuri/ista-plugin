@@ -1,0 +1,73 @@
+# Example automations for Ista Energy Monitor
+
+# 1. High heating consumption alert
+automation high_heating_alert:
+  alias: "High Heating Usage Alert"
+  description: "Send notification when total heating consumption is high"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.ista_total_consumption
+      above: 1000
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "High Heating Consumption"
+        message: "Total heating consumption is {{ states('sensor.ista_total_consumption') }} units"
+
+# 2. Daily heating report
+automation daily_heating_report:
+  alias: "Daily Heating Report"
+  description: "Send daily summary of heating consumption"
+  trigger:
+    - platform: time
+      at: "20:00:00"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "Daily Heating Report"
+        message: >
+          Total: {{ states('sensor.ista_total_consumption') }} units
+          Living Room: {{ states('sensor.ista_living_room') }} units
+          Bedroom: {{ states('sensor.ista_bedroom') }} units
+
+# 3. Room comparison
+automation room_consumption_comparison:
+  alias: "Room Consumption Alert"
+  description: "Alert when one room uses significantly more than others"
+  trigger:
+    - platform: state
+      entity_id: sensor.ista_living_room
+  condition:
+    - condition: template
+      value_template: >
+        {{ states('sensor.ista_living_room') | float >
+           (states('sensor.ista_bedroom') | float * 1.5) }}
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "Unusual Heating Pattern"
+        message: "Living room consumption is unusually high compared to other rooms"
+
+# 4. Weekly summary
+automation weekly_heating_summary:
+  alias: "Weekly Heating Summary"
+  description: "Send weekly heating consumption summary"
+  trigger:
+    - platform: time
+      at: "19:00:00"
+  condition:
+    - condition: time
+      weekday:
+        - sun
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "Weekly Heating Summary"
+        message: >
+          This week's total heating consumption:
+          {{ states('sensor.ista_total_consumption') }} units
+
+          Breakdown by room:
+          {% for room in ['living_room', 'bedroom', 'kitchen'] %}
+          - {{ room | replace('_', ' ') | title }}: {{ states('sensor.ista_' ~ room) }} units
+          {% endfor %}

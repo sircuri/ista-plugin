@@ -1,0 +1,147 @@
+# Example Lovelace dashboard cards for Ista Energy Monitor
+
+# Simple entities card
+type: entities
+title: Heating Consumption
+entities:
+  - entity: sensor.ista_total_consumption
+    name: Total Consumption
+    icon: mdi:heat-wave
+  - entity: sensor.ista_living_room
+    name: Living Room
+  - entity: sensor.ista_bedroom
+    name: Bedroom
+  - entity: sensor.ista_kitchen
+    name: Kitchen
+show_header_toggle: false
+
+---
+
+# Gauge card for total consumption
+type: gauge
+entity: sensor.ista_total_consumption
+name: Total Heating
+min: 0
+max: 2000
+severity:
+  green: 0
+  yellow: 1000
+  red: 1500
+needle: true
+
+---
+
+# Bar chart comparing rooms
+type: custom:bar-card
+entities:
+  - entity: sensor.ista_living_room
+    name: Living Room
+  - entity: sensor.ista_bedroom
+    name: Bedroom
+  - entity: sensor.ista_kitchen
+    name: Kitchen
+title: Consumption by Room
+unit_of_measurement: units
+height: 150px
+color: '#3498db'
+
+---
+
+# Statistics card for total consumption
+type: statistics-graph
+entities:
+  - sensor.ista_total_consumption
+title: Heating Consumption History
+days_to_show: 30
+chart_type: line
+stat_types:
+  - mean
+  - min
+  - max
+
+---
+
+# Mushroom cards (requires mushroom custom cards)
+type: vertical-stack
+cards:
+  - type: custom:mushroom-title-card
+    title: Heating Monitor
+    subtitle: Current consumption levels
+
+  - type: custom:mushroom-entity-card
+    entity: sensor.ista_total_consumption
+    name: Total Consumption
+    icon: mdi:heat-wave
+    primary_info: name
+    secondary_info: state
+    tap_action:
+      action: more-info
+
+  - type: horizontal-stack
+    cards:
+      - type: custom:mushroom-entity-card
+        entity: sensor.ista_living_room
+        name: Living Room
+        icon: mdi:sofa
+        layout: vertical
+
+      - type: custom:mushroom-entity-card
+        entity: sensor.ista_bedroom
+        name: Bedroom
+        icon: mdi:bed
+        layout: vertical
+
+      - type: custom:mushroom-entity-card
+        entity: sensor.ista_kitchen
+        name: Kitchen
+        icon: mdi:chef-hat
+        layout: vertical
+
+---
+
+# Apex chart (requires apexcharts-card)
+type: custom:apexcharts-card
+header:
+  show: true
+  title: Heating Consumption Trend
+  show_states: true
+graph_span: 7d
+series:
+  - entity: sensor.ista_total_consumption
+    name: Total
+    stroke_width: 2
+    type: line
+    color: '#e74c3c'
+  - entity: sensor.ista_living_room
+    name: Living Room
+    stroke_width: 2
+    type: line
+    color: '#3498db'
+  - entity: sensor.ista_bedroom
+    name: Bedroom
+    stroke_width: 2
+    type: line
+    color: '#2ecc71'
+
+---
+
+# Mini graph card
+type: custom:mini-graph-card
+entities:
+  - entity: sensor.ista_total_consumption
+    name: Total
+    color: '#e74c3c'
+  - entity: sensor.ista_living_room
+    name: Living Room
+    color: '#3498db'
+  - entity: sensor.ista_bedroom
+    name: Bedroom
+    color: '#2ecc71'
+name: Heating Consumption
+hours_to_show: 168
+points_per_hour: 1
+line_width: 2
+smoothing: true
+show:
+  labels: true
+  legend: true
